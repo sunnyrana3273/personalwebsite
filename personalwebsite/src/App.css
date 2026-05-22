@@ -1,0 +1,313 @@
+.site {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 40px 80px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 52px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-link {
+  display: flex;
+  align-items: center;
+  color: #6b6560;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+
+.icon-link:hover {
+  color: #1a1a1a;
+}
+
+.icon-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  border: 1.5px solid #d4cfc8;
+  background: #e8e2d9;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 68px;
+  height: 68px;
+  border: 1.5px solid #d4cfc8;
+  background: #e8e2d9;
+  flex-shrink: 0;
+}
+
+/* ── Sections ── */
+.section {
+  margin-bottom: 44px;
+}
+
+.section-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #6b6560;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
+}
+
+/* ── Experience rows ── */
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exp-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.exp-company-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.exp-company-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.exp-date {
+  font-size: 0.82rem;
+  color: #9a9089;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Project rows ── */
+.proj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proj-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.proj-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Manga panel link ── */
+.panel-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+
+.panel-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Image modal ── */
+.panel-modal {
+  background: #1e1e1e;
+  border-radius: 14px;
+  position: relative;
+  padding: 40px 20px 20px;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-img {
+  max-width: 80vw;
+  max-height: 80vh;
+  display: block;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* ── Awards rows ── */
+.award-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.award-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.award-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.award-year {
+  font-size: 0.82rem;
+  color: #9a9089;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .site {
+    padding: 36px 24px 60px;
+  }
+
+  .exp-row,
+  .award-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .exp-date,
+  .award-year {
+    color: #b0a89f;
+  }
+}
+
+/* ── Email button reset ── */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+/* ── Email modal ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.modal {
+  background: #1e1e1e;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 48px 28px;
+  font-family: 'Geist Mono', monospace;
+  position: relative;
+  min-width: 320px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.modal-email {
+  font-size: 0.9rem;
+  color: #e8e2d9;
+  letter-spacing: 0.01em;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.modal-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #aaa;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.75rem;
+  transition: color 0.15s;
+  padding: 0;
+}
+
+.modal-action-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.modal-action-btn:hover {
+  color: #fff;
+}
