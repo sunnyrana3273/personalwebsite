@@ -24,7 +24,7 @@ const GitHubIcon = () => (
 
 const experiences = [
   {
-    role: 'sde intern',
+    role: 'pte intern',
     company: 'cirrus logic',
     link: 'https://www.cirrus.com/',
     start: 'apr 2026',
@@ -38,36 +38,87 @@ const experiences = [
     end: 'aug 2025',
   },
   {
-    role: 'ml researcher',
-    company: 'medarc (realtime mindeye v2)',
-    link: 'https://arxiv.org/html/2403.11207v2',
-    start: 'jan 2025',
-    end: 'jun 2025',
-  },
-  {
-    role: 'fullstack hackathon',
-    company: 'supabase select (yc, sf)',
-    link: 'https://hackathon.supabase.com/supabase-select-2025',
-    start: 'oct 2025',
+    role: 'y combinator startup school',
+    company: 'yc',
+    link: 'https://events.ycombinator.com/startup-school-2026',
+    start: 'jul 2026',
     end: null,
   },
 ]
 
-const projects = [
-  { name: 'markit | learning but better', link: 'https://www.markit.chat/' },
-  { name: 'horizonsforhope', link: 'https://www.horizonsforhope.com/' },
-  { name: 'replication (a/b + qa testing platform)', link: 'https://github.com/sunnyrana3273/replication' },
-  { name: 'codebreakers (encrypt, decrypt messaging) in c++', link: 'https://github.com/sunnyrana3273/codebreakers' },
+type Project = {
+  name: string
+  link: string
+  detail?: {
+    name: string
+    link: string
+  }
+}
+
+const agentBuiltProjects: Project[] = [
+  {
+    name: 'markit | learning but better',
+    link: 'https://www.markit.chat/',
+    detail: {
+      name: 'congressional app challenge',
+      link: 'https://www.congressionalappchallenge.us/',
+    },
+  },
+  {
+    name: 'betstreet (fast paced, monetized, monopoly clone)',
+    link: 'https://github.com/sunnyrana3273/ramp-hacks',
+    detail: {
+      name: 'ramp builders cup hackathon (nyc)',
+      link: 'https://luma.com/nrletiv9?tk=JHezzm',
+    },
+  },
+  {
+    name: 'replication (a/b + qa testing platform)',
+    link: 'https://github.com/sunnyrana3273/replication',
+    detail: {
+      name: 'supabase select hackathon (yc, sf)',
+      link: 'https://hackathon.supabase.com/supabase-select-2025',
+    },
+  },
+]
+
+const fromScratchProjects: Project[] = [
+  {
+    name: 'codebreakers (encrypt, decrypt messaging) in c++',
+    link: 'https://github.com/sunnyrana3273/codebreakers',
+  },
 ]
 
 const awards = [
   { name: 'supabase select hackathon — technical implementation + best use of datadog', year: '2025' },
-  { name: 'princeton × nvidia open hackathon (4 / ~5000)', year: '2025' },
   { name: '7th place — congressional app challenge (rep. lizzie fletcher)', year: '2025' },
   { name: 'uil regionals — cs written & programming', year: '2024–25' },
 ]
 
 const EMAIL = 'shivaangr@gmail.com'
+
+function ProjectList({ projects }: { projects: Project[] }) {
+  return (
+    <div className="proj-list">
+      {projects.map((p) => (
+        <div className="proj-item" key={p.name}>
+          <a className="proj-link" href={p.link}>
+            {p.name}
+          </a>
+          {p.detail && (
+            <ul className="proj-details">
+              <li>
+                <a className="proj-link proj-detail-link" href={p.detail.link}>
+                  {p.detail.name}
+                </a>
+              </li>
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function App() {
   const [emailOpen, setEmailOpen] = useState(false)
@@ -117,6 +168,16 @@ function App() {
             >
               <GitHubIcon />
             </a>
+            <a
+              className="icon-link"
+              href="https://docs.google.com/document/d/1woSqfsZp_RWrmaZbPRgrthZaKGG498wZchEkOXsh-iU/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="resume"
+              aria-label="resume"
+            >
+              <span className="resume-icon" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
@@ -125,7 +186,7 @@ function App() {
 
       {/* Experience */}
       <section className="section">
-        <div className="section-label">// exp</div>
+        <div className="section-label">// experiences</div>
         <div className="exp-list">
           {experiences.map((e) => (
             <div className="exp-row" key={e.company}>
@@ -143,16 +204,16 @@ function App() {
         </div>
       </section>
 
-      {/* Projects */}
+      {/* Agent-built Projects */}
       <section className="section">
-        <div className="section-label">// proj</div>
-        <div className="proj-list">
-          {projects.map((p) => (
-            <a className="proj-link" href={p.link} key={p.name}>
-              {p.name}
-            </a>
-          ))}
-        </div>
+        <div className="section-label">// agent built projects</div>
+        <ProjectList projects={agentBuiltProjects} />
+      </section>
+
+      {/* From-scratch Projects */}
+      <section className="section">
+        <div className="section-label">// from scratch projects</div>
+        <ProjectList projects={fromScratchProjects} />
       </section>
 
       {/* Awards */}
