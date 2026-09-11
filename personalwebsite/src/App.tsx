@@ -24,13 +24,6 @@ const GitHubIcon = () => (
 
 const experiences = [
   {
-    role: 'mech interp researcher',
-    company: 'spar research fellowship',
-    link: 'https://sparai.org/',
-    start: 'aug 2026',
-    end: 'curr',
-  },
-  {
     role: 'pte intern',
     company: 'cirrus logic',
     link: 'https://www.cirrus.com/',
