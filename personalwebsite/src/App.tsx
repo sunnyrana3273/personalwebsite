@@ -27,8 +27,8 @@ const experiences = [
     role: 'pte intern',
     company: 'cirrus logic',
     link: 'https://www.cirrus.com/',
-    start: 'apr 2026',
-    end: 'present',
+    start: 'jun 2026',
+    end: 'aug 2026',
   },
   {
     role: 'sde intern',
