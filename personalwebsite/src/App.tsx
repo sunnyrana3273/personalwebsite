@@ -46,6 +46,21 @@ const experiences = [
   },
 ]
 
+const research = [
+  {
+    role: 'technical ai safety fellowship',
+    company: 'austin ai alignment',
+    link: 'https://austinaialignment.com/',
+    start: 'sep 2026',
+  },
+  {
+    role: 'technical foundations of sys + ml research',
+    company: 'ldos ut austin',
+    link: 'https://ldos.utexas.edu/',
+    start: 'sep 2026',
+  },
+]
+
 type Project = {
   name: string
   link: string
@@ -123,7 +138,7 @@ function ProjectList({ projects }: { projects: Project[] }) {
 function App() {
   const [emailOpen, setEmailOpen] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [panelOpen, setPanelOpen] = useState(false)
+  const [activePanel, setActivePanel] = useState<{ src: string; title: string } | null>(null)
 
   const handleCopy = () => {
     navigator.clipboard.writeText(EMAIL).then(() => {
@@ -204,6 +219,24 @@ function App() {
         </div>
       </section>
 
+      {/* Research */}
+      <section className="section">
+        <div className="section-label">// research</div>
+        <div className="exp-list">
+          {research.map((r) => (
+            <div className="exp-row research-row" key={r.company}>
+              <span className="exp-left">
+                {r.role}&nbsp;|&nbsp;
+                <a className="exp-company-link" href={r.link}>
+                  {r.company}
+                </a>
+              </span>
+              <span className="exp-date">{r.start} — current</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Agent-built Projects */}
       <section className="section">
         <div className="section-label">// agent built projects</div>
@@ -231,17 +264,22 @@ function App() {
 
       {/* Manga Panel */}
       <section className="section">
-        <div className="section-label">// fav manga panel</div>
-        <button className="panel-link" onClick={() => setPanelOpen(true)}>
-          blue lock
-        </button>
+        <div className="section-label">// fav manga panels</div>
+        <div className="panel-list">
+          <button className="panel-link" onClick={() => setActivePanel({ src: '/kaiserlovedbysomebody.jpeg', title: 'blue lock' })}>
+            blue lock
+          </button>
+          <button className="panel-link" onClick={() => setActivePanel({ src: '/gojo.jpeg', title: 'jjk' })}>
+            jjk
+          </button>
+        </div>
       </section>
 
-      {panelOpen && (
-        <div className="modal-backdrop" onClick={() => setPanelOpen(false)}>
+      {activePanel && (
+        <div className="modal-backdrop" onClick={() => setActivePanel(null)}>
           <div className="panel-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setPanelOpen(false)} aria-label="close">✕</button>
-            <img src="/kaiserlovedbysomebody.jpeg" alt="fav manga panel" className="panel-img" />
+            <button className="modal-close" onClick={() => setActivePanel(null)} aria-label="close">✕</button>
+            <img src={activePanel.src} alt={activePanel.title} className="panel-img" />
           </div>
         </div>
       )}

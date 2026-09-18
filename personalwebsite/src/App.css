@@ -129,6 +129,13 @@
   text-decoration: none;
 }
 
+.research-row .exp-left {
+  display: block;
+  min-width: 0;
+  white-space: normal;
+  flex-shrink: 1;
+}
+
 .exp-company-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -173,6 +180,13 @@
 }
 
 /* ── Manga panel link ── */
+.panel-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
 .panel-link {
   background: none;
   border: none;
