@@ -1,0 +1,66 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+:root { --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; --muted: #858585; --foreground: #171717; --koi-sumi: #3c3330; --koi-deep: #8f3d18; --koi: #b0603a; --koi-pale: #c98a63; }
+.pond { position: absolute; inset: 0; overflow: hidden; }
+.pond pre {
+  margin: 0;
+  font-family: var(--mono);
+  /* Detail in ASCII is cell count. Small type means the koi are sampled over
+     ~2.4x more cells for the same on-screen size, which is where fin rays and
+     scale texture come back. */
+  font-size: 7.5px;
+  line-height: 1.12;
+  letter-spacing: 0;
+  white-space: pre;
+  overflow: hidden;
+  /* Water is texture, not content — don't invite a text cursor or selection. */
+  user-select: none;
+}
+
+/* Held well back so body copy stays the thing you read. The koi is atmosphere;
+   if you notice it before the text, the balance is wrong. */
+.pond i {
+  font-style: normal;
+}
+
+/* Six tonal classes, deepest to lightest. The glyph ramp gives weight; this
+   gives colour, and together they're what make the body read as rounded
+   rather than as a flat stencil. */
+.pond .w {                      /* water and ambient wake */
+  color: var(--muted);
+  opacity: 0.16;
+}
+
+
+.pond .k {                      /* sumi markings */
+  color: var(--koi-sumi);
+  opacity: 0.5;
+}
+
+.pond .d {                      /* deep red-orange, the shadowed flank */
+  color: var(--koi-deep);
+  opacity: 0.52;
+}
+
+.pond .a {                      /* mid orange, the bulk of the patches */
+  color: var(--koi);
+  opacity: 0.46;
+}
+
+.pond .p {                      /* pale orange, where the patches catch light */
+  color: var(--koi-pale);
+  opacity: 0.38;
+}
+
+.pond .b {                      /* mid body, between patch and belly */
+  color: var(--foreground);
+  opacity: 0.28;
+}
+
+.pond .l {                      /* white belly and fin membrane. Strong enough
+                                   to read as part of the animal — at 0.15 the
+                                   translucent tail disconnected from the body
+                                   and read as grey grit. */
+  color: var(--foreground);
+  opacity: 0.28;
+}
+

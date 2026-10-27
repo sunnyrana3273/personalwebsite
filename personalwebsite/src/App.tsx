@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+import KoiPond from './KoiPond'
 
 const MailIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -135,7 +136,7 @@ function ProjectList({ projects }: { projects: Project[] }) {
   )
 }
 
-function App() {
+function ActivitiesPage() {
   const [emailOpen, setEmailOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [activePanel, setActivePanel] = useState<{ src: string; title: string } | null>(null)
@@ -149,6 +150,8 @@ function App() {
 
   return (
     <div className="site">
+
+      <a className="back-link" href="#/">← about me</a>
 
       {/* Header */}
       <header className="header">
@@ -304,6 +307,47 @@ function App() {
 
     </div>
   )
+}
+
+function LandingPage() {
+  return (
+    <main className="site landing">
+      <header className="landing-header">
+        <div className="landing-title-row">
+          <h1 className="landing-name">shivaang (sunny) rana</h1>
+          <a className="activities-link" href="#/activities">expanded</a>
+        </div>
+        <nav className="landing-links" aria-label="social and contact links">
+          <a href="https://github.com/sunnyrana3273" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://www.linkedin.com/in/shivaang-rana" target="_blank" rel="noopener noreferrer">linkedin</a>
+          <a href={`mailto:${EMAIL}`}>email</a>
+          <a href="https://docs.google.com/document/d/1woSqfsZp_RWrmaZbPRgrthZaKGG498wZchEkOXsh-iU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">resume</a>
+        </nav>
+      </header>
+      <div className="landing-bio">
+        <p>hi, i'm sunny. i build software and explore ai safety, systems, and machine learning.</p>
+        <ul>
+          <li>previously interned at <a href="https://www.cirrus.com/">cirrus logic</a> and <a href="https://www.expertvoice.com/">expertvoice</a></li>
+          <li>exploring technical ai safety with <a href="https://austinaialignment.com/">austin ai alignment</a></li>
+          <li>working on systems + ml research foundations with <a href="https://ldos.utexas.edu/">ldos at ut austin</a></li>
+        </ul>
+      </div>
+      <KoiPond />
+    </main>
+  )
+}
+
+function App() {
+  const [page, setPage] = useState(window.location.hash)
+  useEffect(() => {
+    const handleNavigation = () => {
+      setPage(window.location.hash)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', handleNavigation)
+    return () => window.removeEventListener('hashchange', handleNavigation)
+  }, [])
+  return page === '#/activities' ? <ActivitiesPage /> : <LandingPage />
 }
 
 export default App

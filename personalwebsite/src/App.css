@@ -357,3 +357,38 @@
 .modal-action-btn:hover {
   color: #fff;
 }
+
+/* Landing page */
+.landing { padding-top: clamp(64px, 14vh, 140px); }
+.landing-header { margin-bottom: 32px; }
+.landing-title-row { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 16px 20px; margin-bottom: 16px; }
+.landing-name { font-size: clamp(1.25rem, 4vw, 1.65rem); line-height: 1.4; font-weight: 700; letter-spacing: -0.04em; margin-bottom: 0; }
+.landing-links { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.landing-links a, .landing-bio a, .back-link { color: #6b6560; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b7aea2; }
+.landing-links a:hover, .landing-bio a:hover, .back-link:hover { color: #1a1a1a; text-decoration-color: currentColor; }
+.landing-links, .landing-bio, .activities-link, .back-link { font-size: 0.88rem; }
+.landing-bio { max-width: 650px; line-height: 1.9; }
+.landing-bio ul { margin-top: 20px; padding-left: 20px; }
+.landing-bio li { padding-left: 4px; margin-bottom: 10px; }
+.activities-link { display: inline-flex; align-items: center; gap: 22px; padding: 11px 16px; border: 1px solid #b7aea2; border-radius: 12px; color: #1a1a1a; background: #f5f0e8; text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.activities-link:hover { background: #e8e2d9; border-color: #6b6560; }
+.back-link { display: inline-block; margin-bottom: 28px; }
+.landing a:focus-visible, .back-link:focus-visible { outline: 2px solid #6b6560; outline-offset: 5px; }
+
+
+.koi-pond {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: clamp(48px, 9vh, 96px) 0 0;
+  width: min(1120px, calc(100vw - 48px));
+}
+
+/* A separate viewport keeps every fish and ripple below the introduction. */
+.koi-pond-frame {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 60vw, 600px);
+  border: 0;
+  background: transparent;
+}
