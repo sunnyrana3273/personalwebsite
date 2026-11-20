@@ -186,16 +186,6 @@ function ActivitiesPage() {
             >
               <GitHubIcon />
             </a>
-            <a
-              className="icon-link"
-              href="https://docs.google.com/document/d/1woSqfsZp_RWrmaZbPRgrthZaKGG498wZchEkOXsh-iU/edit?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="resume"
-              aria-label="resume"
-            >
-              <span className="resume-icon" aria-hidden="true" />
-            </a>
           </div>
         </div>
 
@@ -321,7 +311,6 @@ function LandingPage() {
           <a href="https://github.com/sunnyrana3273" target="_blank" rel="noopener noreferrer">github</a>
           <a href="https://www.linkedin.com/in/shivaang-rana" target="_blank" rel="noopener noreferrer">linkedin</a>
           <a href={`mailto:${EMAIL}`}>email</a>
-          <a href="https://docs.google.com/document/d/1woSqfsZp_RWrmaZbPRgrthZaKGG498wZchEkOXsh-iU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">resume</a>
         </nav>
       </header>
       <div className="landing-bio">

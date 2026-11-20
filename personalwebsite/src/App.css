@@ -48,27 +48,6 @@
   height: 16px;
 }
 
-.resume-icon {
-  position: relative;
-  display: block;
-  width: 13px;
-  height: 16px;
-  border: 1.6px solid currentColor;
-  border-radius: 1px;
-  box-sizing: border-box;
-}
-
-.resume-icon::before {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 2px;
-  width: 7px;
-  height: 1px;
-  background: currentColor;
-  box-shadow: 0 3px 0 currentColor, 0 6px 0 currentColor;
-}
-
 .avatar {
   width: 68px;
   height: 68px;
